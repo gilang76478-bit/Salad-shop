@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Salmut — Salad Buah Imut</title>
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/Sample/logo_salmut.jpeg">
+<link rel="icon" type="image/png" sizes="16x16" href="images/Sample/logo_salmut.jpeg">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#"><i class="fas fa-shopping-basket"></i>Salmut<span style="font-weight:400;color:#64748b"> — Salad Buah Imut</span></a>
+
+  <nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#speciality">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#review">Reviews</a>
+    <div class="cart-icon" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="content">
+    <h1>Salmut — Salad Buah Imut</h1>
+    <p>Segar, manis, dan penuh warna — Salad buah sehat untuk tugas sekolahmu! Pilih porsi, tambahkan catatan (mis. tanpa madu, ekstra keju), lalu checkout via WhatsApp.</p>
+    <a class="cta" href="#speciality">Pesan Sekarang</a>
+  </div>
+  <div class="image">
+    <img src="images/Sample/logo_salmut.jpeg" alt="Salad Buah">
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="speciality">
+  <h2 class="heading">Menu <span>Spesial</span> Kami</h2>
+
+  <div class="box-container">
+    <!-- Product 1 -->
+    <article class="card">
+      <img src="images/Sample/product1.jpg" alt="Salad Buah Cup">
+      <h3>Salad Buah Cup</h3>
+      <p class="price">Rp 7.000</p>
+      <p style="color:var(--muted);font-size:.95rem">Porsi kecil, cocok untuk camilan. Buah segar + saus yogurt pilihan.</p>
+      <div class="meta">
+        <button class="add-to-cart-btn" onclick="addToCart('Salad Buah Cup',7000,'https://images.unsplash.com/photo-1564135624576-c5c88640f235?w=400')">
+          <i class="fas fa-cart-plus"></i> Add to cart
+        </button>
+        <span style="color:var(--muted);font-size:.85rem"><i class="fas fa-mug-hot"></i> Cup</span>
+      </div>
+    </article>
+
+    <!-- Product 2 -->
+    <article class="card">
+      <img src="images/Sample/product 2.jpg" alt="Salad Buah Jumbo + Keju">
+      <h3>Salad Buah Jumbo + Topping Keju</h3>
+      <p class="price">Rp 10.000</p>
+      <p style="color:var(--muted);font-size:.95rem">Porsi jumbo, lebih banyak buah + taburan keju leleh di atas.</p>
+      <div class="meta">
+        <button class="add-to-cart-btn" onclick="addToCart('Salad Buah Jumbo + Keju',10000,'https://images.unsplash.com/photo-1546525848-3ce03ca516f6?w=400')">
+          <i class="fas fa-cart-plus"></i> Add to cart
+        </button>
+        <span style="color:var(--muted);font-size:.85rem"><i class="fas fa-trophy"></i> Jumbo</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="heading">Our <span>Gallery</span></h2>
+  <div class="box-container" style="margin-top:1rem">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=900&q=80&auto=format&fit=crop" alt="gallery1">
+      <h3>Tampilan Segar</h3>
+      <p style="color:var(--muted)">Warna buah segar yang menggoda selera.</p>
+    </article>
+    <article class="card">
+      <img src="images/Sample/siap kirim.jpeg" alt="gallery2">
+      <h3>Siap Kirim</h3>
+      <p style="color:var(--muted)">Paket rapi, siap antar ke sekolah atau rumah.</p>
+    </article>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEW SECTION -->
+<section id="review">
+  <h2 class="heading">Customer <span>Reviews</span></h2>
+
+  <div class="review-container">
+    <div class="review-card">
+      <img src="https://i.pravatar.cc/150?img=1" alt="Alya" />
+      <h3>Alya</h3>
+      <p>"Rasanya seger banget! Creamy tapi ga enek. Pasti beli lagi!"</p>
+    </div>
+
+    <div class="review-card">
+      <img src="https://i.pravatar.cc/150?img=12" alt="Rafi" />
+      <h3>Rafi</h3>
+      <p>"Salad buah jumbo kejunya mantap! Harga murah kualitas tinggi."</p>
+    </div>
+
+    <div class="review-card">
+      <img src="https://i.pravatar.cc/150?img=5" alt="Nisa" />
+      <h3>Nisa</h3>
+      <p>"Porsinya pas, buahnya fresh, cocok buat ngemil sehat!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR & OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+  <div class="cart-header">
+    <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+    <button class="close-cart" onclick="toggleCart()" aria-label="Close cart"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <i class="fas fa-shopping-basket"></i>
+      <p>Keranjang belanja kosong</p>
+    </div>
+  </div>
+
+  <div class="cart-summary" id="cartSummary" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">Rp 0</span>
+    </div>
+
+    <div class="checkout-form">
+      <input type="text" id="customerName" placeholder="Nama lengkap" required />
+      <input type="tel" id="customerPhone" placeholder="No. telepon (WhatsApp)" required />
+      <textarea id="customerAddress" placeholder="Alamat pengiriman (optional)" rows="2"></textarea>
+      <textarea id="globalNotes" placeholder="Catatan pesanan (global, optional)" rows="2"></textarea>
+
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">
+        <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Contact</h3>
+      <p>WhatsApp: <a href="https://wa.me/0895610454357" target="_blank">+62 895-6104-54357</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/salmut._?igsh=amczZGFyMnd6d2xs" target="_blank">@salmut._</a></p>
+    </div>
+
+    <div>
+      <h3>Alamat</h3>
+      <p>Jl. Letjen Ibrahim Adjie No.178, RT.03/RW.08, Sindangbarang, Kec. Bogor Bar., Kota Bogor, Jawa Barat 16117</p>
+      <div class="map">
+        <iframe width="100%" height="180" frameborder="0" style="border:0"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.5318670904594!2d106.76465207499344!3d-6.58060459341292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c4f906e40827%3A0x6b93a4462670547c!2sSMK%20Infokom%20Kota%20Bogor!5e0!3m2!1sid!2sid!4v1763813178680!5m2!1sid!2sid">
+        </iframe>
+      </div>
+    </div>
+
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/salmut._?igsh=amczZGFyMnd6d2xs" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/0895610454357" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin-top:1rem">Created for school project — Salmut (Salad Buah Imut)</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
